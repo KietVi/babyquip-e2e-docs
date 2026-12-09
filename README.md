@@ -19,14 +19,9 @@ Tài liệu E2E testing luồng checkout trên `https://staging.babyquip.com/` �
 
 | File | Nội dung |
 |---|---|
-| [screens/01-sign-in.md](screens/01-sign-in.md) | Đăng nhập + OTP |
-| [screens/02-dashboard-search.md](screens/02-dashboard-search.md) | Thanh search + chọn ngày |
-| [screens/03-search-results.md](screens/03-search-results.md) | Kết quả + Add vào giỏ |
-| [screens/04-provider-choose.md](screens/04-provider-choose.md) | Chọn provider |
-| [screens/05-cart.md](screens/05-cart.md) | Trang giỏ hàng |
-| [screens/06-checkout.md](screens/06-checkout.md) | Form checkout |
-| [screens/07-stripe-payment.md](screens/07-stripe-payment.md) | Điền thẻ Stripe |
-| [screens/08-confirmation.md](screens/08-confirmation.md) | Xác nhận đơn |
+| [screens/](screens/) | Chi tiết từng màn hình (8 file) |
+| [playbook/checkout-happy-path.md](playbook/checkout-happy-path.md) | ⭐ Playbook chạy lại được ngay — quy trình 8 bước + verify |
+| [playbook/agent-cheatsheet.md](playbook/agent-cheatsheet.md) | ⭐ Cheatsheet bẫy kỹ thuật (OTP, autocomplete, iframe Stripe, click bị nuốt...) |
 | [bugs/known-issues.md](bugs/known-issues.md) | 4 vấn đề đã phát hiện |
 | [evidence/](evidence/) | Screenshot từng bước (`bq_*.png`) |
 
