@@ -19,9 +19,9 @@ Tài liệu E2E testing luồng checkout trên `https://staging.babyquip.com/` �
 
 | File | Nội dung |
 |---|---|
-| [screens/](screens/) | Chi tiết từng màn hình (8 file) |
-| [playbook/checkout-happy-path.md](playbook/checkout-happy-path.md) | ⭐ Playbook chạy lại được ngay — quy trình 8 bước + verify |
-| [playbook/agent-cheatsheet.md](playbook/agent-cheatsheet.md) | ⭐ Cheatsheet bẫy kỹ thuật (OTP, autocomplete, iframe Stripe, click bị nuốt...) |
+| [flows/](flows/) | ⭐ Danh mục luồng test — chạy độc lập từng luồng (`login.md`, `checkout.md`, template cho luồng mới) |
+| [screens/](screens/) | Chi tiết thao tác từng màn hình (8 file) — khối lắp ghép dùng chung cho các luồng |
+| [knowledge/agent-cheatsheet.md](knowledge/agent-cheatsheet.md) | ⭐ Cheatsheet bẫy kỹ thuật (OTP, autocomplete, iframe Stripe, click bị nuốt...) |
 | [bugs/known-issues.md](bugs/known-issues.md) | 4 vấn đề đã phát hiện |
 | [evidence/](evidence/) | Screenshot từng bước (`bq_*.png`) |
 
