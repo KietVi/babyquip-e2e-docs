@@ -45,15 +45,11 @@ Môi trường: `https://staging.babyquip.com/` — luồng "thanh toán thành 
 
 ---
 
-## OBS-06: Password tài khoản test bị từ chối ở đường "Sign in with password"
+## OBS-06: [ĐÃ GIẢI QUYẾT 2026-12-11] Password account test cũ bị từ chối
 
-- **Mức độ:** Cao (chặn TC 2)
-- **Màn hình:** `/customers/sign-in` → "Sign in with password"
-- **Bước tái hiện:** Nhập email `kiettest1401@gmail.com` → click "Sign in with password" → nhập `Password1234@` (mật khẩu được cấp cho account này) → submit
-- **Kỳ vọng:** Đăng nhập thành công
-- **Thực tế:** `"Incorrect password. Please try again."` — lặp lại 2 lần (2026-12-11). Trong khi login bằng OTP cùng account vẫn OK.
-- **Cần xác minh:** (a) mật khẩu account đã bị đổi bởi ai/test nào, hay (b) đường sign-in-with-password có bug so khớp password
-- **Ghi chú:** Message lỗi chung chung "Error signing in" (case sai password) trong khi case này hiện đúng "Incorrect password" — 2 message khác nhau cho cùng tình huống, nên thống nhất
+- **Diễn biến:** `Password1234@` bị báo "Incorrect password"; user xác nhận mật khẩu mới là `Password1234@K` → **TC 2 PASS** (`POST /customers/login` thành công, vào dashboard)
+- **Nguyên nhân:** mật khẩu account đã được đổi (cần cập nhật docs/skill theo mật khẩu mới)
+- **Bài học QC:** lỗi message không nhất quán — cùng sai password có lúc hiện "Incorrect password. Please try again." có lúc "Error signing in. Please try again." — nên thống nhất (đã note, chưa fix)
 
 ## OBS-07: Guest lookup order cần verification code qua email
 

@@ -11,7 +11,7 @@
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
 | 1 | Check email availability | Lỗi nếu email sai định dạng HOẶC là disposable email | ✅ PASS 2026-12-11 (cả 2 case đều báo lỗi đúng) |
-| 2 | Sign in email + password (đúng) | Sign-in hoàn tất | ⚠️ FAIL 2026-12-11 — password tài khoản bị báo "Incorrect password" (xem bugs/known-issues.md) |
+| 2 | Sign in email + password (đúng) | Sign-in hoàn tất | ✅ PASS 2026-12-11 — password đúng là `Password1234@K` (`Password1234@` cũ bị từ chối; xem OBS-06) |
 | 3 | Sign in email + password SAI | Hiện error message | ✅ PASS 2026-12-11 ("Error signing in. Please try again.") |
 | 4 | Request sign-in OTP | OTP gửi về email đã nhập | ✅ PASS 2026-12-11 (request thành công, có OTP để verify) |
 | 5 | Sign in với OTP ĐÚNG | Sign-in hoàn tất sau verify | ✅ PASS (2026-12-09 & 2026-12-11, xem flows/login.md) |

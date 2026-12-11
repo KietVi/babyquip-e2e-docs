@@ -6,7 +6,7 @@ Mỗi file = 1 luồng chạy được độc lập. Luồng mới = copy `_temp
 |---|---|---|---|---|
 | Login (OTP) | [login.md](login.md) | ✅ PASS | 2026-12-09 | Tài khoản test |
 | Checkout happy path | [checkout.md](checkout.md) | ✅ PASS | 2026-12-09 | Login + thẻ test Stripe |
-| Auth sign-in (email/pw + OTP + social, TC 1–9) | [auth-signin.md](auth-signin.md) | 🟡 6/9 PASS, TC2 FAIL | 2026-12-11 | TC8 cần GG test |
+| Auth sign-in (email/pw + OTP + social, TC 1–9) | [auth-signin.md](auth-signin.md) | 🟡 7/9 PASS (TC2 ✅ sau khi cập nhật password) | 2026-12-11 | TC8 cần GG test |
 | Auth signup + verify email (TC 10–12) | [auth-signup-verify.md](auth-signup-verify.md) | 🚧 DRAFT | — | Cần App Password đọc mail |
 | Auth password reset (TC 13–14) | [auth-password-reset.md](auth-password-reset.md) | 🚧 DRAFT | — | Cần App Password đọc mail |
 | Log out + guest order view (TC 15–16) | [auth-session.md](auth-session.md) | 🟡 TC15 PASS, TC16 nửa đường | 2026-12-11 | TC16 cần đọc mail |
