@@ -4,7 +4,7 @@
 > Đường chính nghiệp vụ: email hợp lệ **chưa có trong hệ thống → tạo tài khoản mới** + gửi email verification.
 
 **Trạng thái:** 🚧 DRAFT (chưa chạy)
-**Prerequisite:** Một email test CHƯA tồn tại trong staging (nên tạo email mới mỗi lần chạy, vd `kiettest+<date>@gmail.com` dạng alias); **quyền truy cập inbox** để mở link verification
+**Prerequisite:** Một email test CHƯA tồn tại trong staging (nên tạo email mới mỗi lần chạy, vd `testuser20kiet+<tag>@gmail.com` dạng alias); **quyền đọc inbox**: agent tự đọc mail `testuser20kiet@gmail.com` — hiện bị chặn: IMAP cần App Password (2FA), Gmail web từ chối browser automation. Cần user tạo **App Password** để agent đọc được mail.
 **Màn hình liên quan:** Sign-up form trên `/customers/sign-in` (có form signup: `input[name="email"]`, `#password`, `#confirm_password`, checkbox `#cbx`)
 
 ## Trạng thái từng TC

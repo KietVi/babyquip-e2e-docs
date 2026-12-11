@@ -3,7 +3,7 @@
 > Nguồn: TC set "Customer Authentication" (2026-12-11), TC số 13–14.
 
 **Trạng thái:** 🚧 DRAFT (chưa chạy)
-**Prerequisite:** Email test có sẵn trong hệ thống; **quyền đọc inbox** để lấy reset link
+**Prerequisite:** Email test có sẵn trong hệ thống; **quyền đọc inbox**: agent tự đọc mail `testuser20kiet@gmail.com` — hiện cần user tạo **App Password** (IMAP mật khẩu thường bị Gmail từ chối; Gmail web chặn browser automation)
 **Màn hình liên quan:** `/customers/sign-in` (form reset/change password nằm trong DOM của trang này)
 
 ## Trạng thái từng TC

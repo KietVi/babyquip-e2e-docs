@@ -16,9 +16,9 @@
 | 4 | Request sign-in OTP | OTP gửi về email đã nhập | 🚧 chưa chạy |
 | 5 | Sign in với OTP ĐÚNG | Sign-in hoàn tất sau verify | ✅ PASS (đã chạy 2026-12-09, xem flows/login.md) |
 | 6 | Sign in với OTP SAI | Hiện error message | 🚧 chưa chạy |
-| 7 | Clear OTP state (Back) | Bấm **Back** → OTP cũ invalid; chỉ OTP mới (lần login 2) mới vào được | 🚧 chưa chạy |
+| 7 | Clear OTP state (Back) | Bấm **Back** → OTP cũ invalid; chỉ OTP mới (lần login 2) mới vào được | ⛔ ko test được trên staging (OTP hardcode) |
 | 8 | Sign in với Google | Login hoàn tất bằng GG account | 🚧 chưa chạy (cần GG account test) |
-| 9 | Sign in với Facebook | Login hoàn tất bằng FB account | 🚧 chưa chạy (cần FB account test) |
+| 9 | Sign in với Facebook | Login hoàn tất bằng FB account | 🟡 chỉ verify nút FB hiển thị (staging chưa chạy được FB) |
 
 ⚠️ Lỗi chính tả trong TC gốc: expected result của TC 9 ghi "GG account" — đúng ra là "FB account".
 
@@ -26,7 +26,11 @@
 
 - TC 5 đã có quy trình chuẩn trong [flows/login.md](login.md) (OTP phải gõ phím thật, không set `.value`)
 - TC 6: nhập `111111` (staging OTP thật = `000000`), chờ error message — verify bằng text lỗi hiển thị, KHÔNG navigate
-- TC 7: click **Back** từ màn OTP → về màn email → gửi OTP lần 2 → thử OTP của lần 1 (`000000` cũ) phải bị từ chối — ⚠️ nếu staging OTP là hằng số `000000` thì case này có thể **không test được tự động** (OTP mới == OTP cũ); cần hỏi dev staging OTP có random không trước khi chạy
+- TC 7: click **Back** từ màn OTP → về màn email → gửi OTP lần 2 → thử OTP của lần 1 phải bị từ chối
+  - **Xác nhận của dev (2026-12-11): staging OTP = `000000` hardcode** → TC 7 **không test được tự động trên staging** (OTP mới == OTP cũ). Trên prod OTP random; theo dev, hiện tượng "báo lỗi OTP cũ" xảy ra khi dùng OTP gửi qua mail thật
+  - Đánh dấu TC 7 = ⛔ không tự động test được trên staging, chuyển sang kiểm thử thủ công trên prod/UAT
+- TC 9 (Facebook): **dev xác nhận FB login trên staging chưa dùng được** — chỉ verify **nút login Facebook hiển thị**, chờ update mới
+- TC 8 (Google): test được nếu có GG account — nhưng lưu ý Google chặn login từ browser automation ("This browser or app may not be secure")
 - TC 1: cần biết site dùng list disposable email nào — test bằng email sai format (`abc@`, `abc@x`) trước, case disposable cần email từ service như mailinator.com
 - TC 2–3: màn hình có form password riêng (`#password-input`, `#btn-sign-in-password`) — đã thấy trong DOM nhưng luồng OTP bỏ qua; nếu OTP bắt buộc thì case password cần path khác (xác nhận với dev)
 - TC 8–9: OAuth popup — browser có thể chặn popup; cần credentials GG/FB test từ user
