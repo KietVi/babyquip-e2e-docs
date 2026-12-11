@@ -9,8 +9,8 @@
 
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| 15 | Log out | Customer logout thành công | 🚧 chưa chạy |
-| 16 | View order as guest (đơn cũ, qua confirmation mail) | Trang login hiện section cho guest nhập **Order ID** để xem đơn | 🚧 chưa chạy |
+| 15 | Log out | Customer logout thành công | ✅ PASS 2026-12-11 (link `/customers/logout` → trang `?logout=1` + "You have logged out."; link nằm ẩn trong menu — cần mở/hover menu user icon) |
+| 16 | View order as guest (đơn cũ, qua confirmation mail) | Trang login hiện section cho guest nhập **Order ID** để xem đơn | 🟡 NỬA ĐƯỜNG 2026-12-11 — form "Look up a reservation" nhận email + `E5256B10`, "New code sent" về email; hoàn tất cần đọc mail (chưa có App Password) |
 
 ## Ghi chú triển khai (cho agent)
 

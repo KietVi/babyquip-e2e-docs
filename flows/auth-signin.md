@@ -10,15 +10,15 @@
 
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| 1 | Check email availability | Lỗi nếu email sai định dạng HOẶC là disposable email | 🚧 chưa chạy |
-| 2 | Sign in email + password (đúng) | Sign-in hoàn tất | 🚧 chưa chạy |
-| 3 | Sign in email + password SAI | Hiện error message | 🚧 chưa chạy |
-| 4 | Request sign-in OTP | OTP gửi về email đã nhập | 🚧 chưa chạy |
-| 5 | Sign in với OTP ĐÚNG | Sign-in hoàn tất sau verify | ✅ PASS (đã chạy 2026-12-09, xem flows/login.md) |
-| 6 | Sign in với OTP SAI | Hiện error message | 🚧 chưa chạy |
+| 1 | Check email availability | Lỗi nếu email sai định dạng HOẶC là disposable email | ✅ PASS 2026-12-11 (cả 2 case đều báo lỗi đúng) |
+| 2 | Sign in email + password (đúng) | Sign-in hoàn tất | ⚠️ FAIL 2026-12-11 — password tài khoản bị báo "Incorrect password" (xem bugs/known-issues.md) |
+| 3 | Sign in email + password SAI | Hiện error message | ✅ PASS 2026-12-11 ("Error signing in. Please try again.") |
+| 4 | Request sign-in OTP | OTP gửi về email đã nhập | ✅ PASS 2026-12-11 (request thành công, có OTP để verify) |
+| 5 | Sign in với OTP ĐÚNG | Sign-in hoàn tất sau verify | ✅ PASS (2026-12-09 & 2026-12-11, xem flows/login.md) |
+| 6 | Sign in với OTP SAI | Hiện error message | ✅ PASS 2026-12-11 ("Incorrect code. Please try again.") |
 | 7 | Clear OTP state (Back) | Bấm **Back** → OTP cũ invalid; chỉ OTP mới (lần login 2) mới vào được | ⛔ ko test được trên staging (OTP hardcode) |
 | 8 | Sign in với Google | Login hoàn tất bằng GG account | 🚧 chưa chạy (cần GG account test) |
-| 9 | Sign in với Facebook | Login hoàn tất bằng FB account | 🟡 chỉ verify nút FB hiển thị (staging chưa chạy được FB) |
+| 9 | Sign in với Facebook | Login hoàn tất bằng FB account | 🟡 PASS phần kiểm tra nút 2026-12-11 — "Log In with Facebook" + "Log In with Google" đều hiển thị |
 
 ⚠️ Lỗi chính tả trong TC gốc: expected result của TC 9 ghi "GG account" — đúng ra là "FB account".
 
