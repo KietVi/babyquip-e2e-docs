@@ -1,16 +1,16 @@
 # Flow — Session: Log out & Guest order view
 
-> Nguồn: TC set "Customer Authentication" (2026-12-11), TC số 15–16.
+> Nguồn: TC set "Customer Authentication" (2026-12-11, bảng 17 TC), TC số 16–17.
 
 **Trạng thái:** 🚧 DRAFT (chưa chạy)
-**Prerequisite:** TC 15: đã đăng nhập; TC 16: **KHÔNG đăng nhập** + 1 mã reservation cũ (vd `E5256B10` từ run checkout 2026-12-09)
+**Prerequisite:** TC 16: đã đăng nhập; TC 17: **KHÔNG đăng nhập** + 1 mã reservation cũ (vd `E5256B10` từ run checkout 2026-12-09)
 
 ## Trạng thái từng TC
 
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| 15 | Log out | Customer logout thành công | ✅ PASS 2026-12-11 (link `/customers/logout` → trang `?logout=1` + "You have logged out."; link nằm ẩn trong menu — cần mở/hover menu user icon) |
-| 16 | View order as guest (đơn cũ, qua confirmation mail) | Trang login hiện section cho guest nhập **Order ID** để xem đơn | 🟡 NỬA ĐƯỜNG 2026-12-11 — form "Look up a reservation" nhận email + `E5256B10`, "New code sent" về email; hoàn tất cần đọc mail (chưa có App Password) |
+| 16 | Log out | Customer logout thành công | ✅ PASS 2026-12-11 (link `/customers/logout` → trang `?logout=1` + "You have logged out."; link nằm ẩn trong menu — cần mở/hover menu user icon) |
+| 17 | View order as guest (đơn cũ, qua confirmation mail) | Trang login hiện section cho guest nhập **Order ID** để xem đơn | 🟡 NỬA ĐƯỜNG 2026-12-11 — form "Look up a reservation" nhận email + `E5256B10`, "New code sent" về email; hoàn tất cần đọc mail (chưa có App Password) |
 
 ## Ghi chú triển khai (cho agent)
 

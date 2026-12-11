@@ -6,12 +6,12 @@ Mỗi file = 1 luồng chạy được độc lập. Luồng mới = copy `_temp
 |---|---|---|---|---|
 | Login (OTP) | [login.md](login.md) | ✅ PASS | 2026-12-09 | Tài khoản test |
 | Checkout happy path | [checkout.md](checkout.md) | ✅ PASS | 2026-12-09 | Login + thẻ test Stripe |
-| Auth sign-in (email/pw + OTP + social, TC 1–9) | [auth-signin.md](auth-signin.md) | 🟡 7/9 PASS (TC2 ✅ sau khi cập nhật password) | 2026-12-11 | TC8 cần GG test |
-| Auth signup + verify email (TC 10–12) | [auth-signup-verify.md](auth-signup-verify.md) | 🚧 DRAFT | — | Cần App Password đọc mail |
-| Auth password reset (TC 13–14) | [auth-password-reset.md](auth-password-reset.md) | 🚧 DRAFT | — | Cần App Password đọc mail |
-| Log out + guest order view (TC 15–16) | [auth-session.md](auth-session.md) | 🟡 TC15 PASS, TC16 nửa đường | 2026-12-11 | TC16 cần đọc mail |
+| Auth sign-in (email/pw + OTP + social, TC 2–10) | [auth-signin.md](auth-signin.md) | 🟡 7/9 PASS (TC2 ✅ sau khi cập nhật password) | 2026-12-11 | TC9 cần GG test |
+| Auth signup + create/verify (TC 1, 11–13) | [auth-signup-verify.md](auth-signup-verify.md) | 🟡 TC1 nửa đường | 2026-12-11 | Cần App Password đọc mail |
+| Auth password reset (TC 14–15) | [auth-password-reset.md](auth-password-reset.md) | 🚧 DRAFT | — | Cần App Password đọc mail |
+| Log out + guest order view (TC 16–17) | [auth-session.md](auth-session.md) | 🟡 TC16 PASS, TC17 nửa đường | 2026-12-11 | TC17 cần đọc mail |
 
-Nguồn DRAFT set: bảng TC "Customer Authentication" do user cung cấp 2026-12-11 (16 TC, đánh số 1–16 theo thứ tự bảng gốc).
+Nguồn DRAFT set: bảng TC "Customer Authentication" do user cung cấp 2026-12-11 — **17 TC, TC1 = Create account** (user bổ sung); đánh số theo bảng gốc sau khi bổ sung.
 
 **Quy ước:**
 - Luồng = dãy bước, mỗi bước trỏ tới screen doc trong `screens/` — KHÔNG lặp lại chi tiết selector nếu screen doc đã có

@@ -11,19 +11,22 @@
 
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| 10 | Sign up account with password (qua refer friend link) | Gửi verification email nếu email + password hợp lệ | 🚧 chưa chạy |
-| 11 | Verify account email | Mở verification link + submit → hiện kết quả verify | 🚧 chưa chạy |
-| 12 | Resend verification link | Yêu cầu gửi lại → email chứa link mới được gửi | 🚧 chưa chạy |
+| 1 | Create account | Nhập email hợp lệ **chưa tồn tại** ở màn "Log in or sign up" → tạo account với email đó | 🟡 NỬA ĐƯỜNG 2026-12-11 — hệ thống gửi code confirm về email mới; hardcode `000000` KHÔNG ăn với account mới ("Error verifying code"); hoàn tất cần đọc mail |
+| 11 | Sign up account with password (qua refer friend link) | Gửi verification email nếu email + password hợp lệ | 🚧 chưa chạy |
+| 12 | Verify account email | Mở verification link + submit → hiện kết quả verify | 🚧 chưa chạy |
+| 13 | Resend verification link | Yêu cầu gửi lại → email chứa link mới được gửi | 🚧 chưa chạy |
 
 ## Ghi chú triển khai (cho agent)
 
-- Luồng "qua refer friend link": vào staging qua link `/r/<code>` (có referral code) rồi đăng ký — referral code test: `d214bef9` (từ account kiettest1401)
-- Form signup đã thấy trong DOM: `input#email`, `input#password` (placeholder "Create Password"), `input#confirm_password`, checkbox `#cbx` (add_email_list)
-- **TC 11–12 là điểm nghẽn automation**: cần mở link trong email verification → 1 trong 2 cách:
-  1. User tự mở mail, copy link gửi cho agent trong chat
-  2. Kết nối inbox qua IMAP (skill himalaya) nếu user cấp — hỏi trước khi làm
-- Mỗi lần chạysignup tạo account mới thật trong staging DB — nên dùng email alias (`+tag`) để không rác hoá data
-- Case phụ nên thêm khi chạy: email đã tồn tại signup → phải báo lỗi/đưa về đăng nhập (nghiệp vụ chính user mô tả)
+### Phát hiện từ chạy thử TC1 (2026-12-11) — QUAN TRỌNG
+- Nhập email mới (`testuser20kiet+tc1@gmail.com`) ở màn "Log in or sign up" → **không tạo account ngay**; sang bước "Confirm it's you" + gửi code về email mới + 6 ô OTP
+- **OTP hardcode `000000` chỉ áp dụng cho LOGIN account cũ** — với account mới bị từ chối: `"Error verifying code. Please try again."` → **TC1 KHÔNG hoàn tất được trên staging nếu không đọc được email thật** (chờ App Password)
+- Option **"Use a password instead"** với email mới = chỉ POST `/customers/login` (thử đăng nhập account chưa tồn tại) → "Incorrect password" — **KHÔNG tạo account**
+- Kết luận: tạo account trên staging nhất định phải có code từ email → cả TC1, TC12, TC13 phụ thuộc mailbox
+
+### Các ghi chú còn lại
+- Luồng "qua refer friend link" (TC11): vào staging qua link `/r/<code>` (referral code test: `d214bef9`) rồi đăng ký — form signup đã thấy trong DOM: `input#email`, `input#password` ("Create Password"), `input#confirm_password`, checkbox `#cbx`
+- Mỗi lần chạy signup tạo account mới thật trong staging DB — dùng email alias (`+tag`) để không rác hoá data
 
 ## Kết quả các lần chạy
 

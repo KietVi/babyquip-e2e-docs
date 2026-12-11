@@ -1,6 +1,6 @@
 # Flow — Auth Password Reset & Change
 
-> Nguồn: TC set "Customer Authentication" (2026-12-11), TC số 13–14.
+> Nguồn: TC set "Customer Authentication" (2026-12-11, bảng 17 TC), TC số 14–15.
 
 **Trạng thái:** 🚧 DRAFT (chưa chạy)
 **Prerequisite:** Email test có sẵn trong hệ thống; **quyền đọc inbox**: agent tự đọc mail `testuser20kiet@gmail.com` — hiện cần user tạo **App Password** (IMAP mật khẩu thường bị Gmail từ chối; Gmail web chặn browser automation)
@@ -10,8 +10,8 @@
 
 | TC | Tên | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| 13 | Request password reset | Gửi request → hệ thống gửi email reset | 🚧 chưa chạy |
-| 14 | Change password | Submit password mới qua reset flow → cập nhật account, login được bằng password mới | 🚧 chưa chạy |
+| 14 | Request password reset | Gửi request → hệ thống gửi email reset | 🚧 chưa chạy |
+| 15 | Change password | Submit password mới qua reset flow → cập nhật account, login được bằng password mới | 🚧 chưa chạy |
 
 ## Ghi chú triển khai (cho agent)
 
