@@ -53,9 +53,33 @@ Môi trường: `https://staging.babyquip.com/` — luồng "thanh toán thành 
 
 ## OBS-07: Guest lookup order cần verification code qua email
 
-- **Mức độ:** Thông tin (thiết kế)
+- **Mức độ:** Cần xác minh — **code KHÔNG gửi email code** (access = email + order ID khớp), nhưng quan sát staging 2026-12-11 thấy "New code sent" sau khi Find reservation → có thể staging chạy phiên bản khác source này, hoặc text là của luồng khác. Cần đối chiếu phiên bản staging.
 - **Màn hình:** `/customers/sign-in?logout=1` → tab "Look up a reservation"
-- **Thực tế:** Điền email + Reservation Number (`E5256B10`) → "Find reservation" → "New code sent" về email — guest phải nhập code trước khi xem đơn (không thấy được đơn ngay)
+
+## OBS-08: [từ review code 2026-12-12] Signup không validate format email
+
+- `UserValidator::validatorCustomerUser` (src/Model/Validation/UserValidator.php) chỉ check length 6–255 + blocked domain + uniqueness — **không có rule format email** → email kiểu `abc@x` (đủ dài) có thể pass signup validator. `sendSignInOtp` có check `FILTER_VALIDATE_EMAIL` riêng nhưng signup path thì không. Cần chạy thử trên staging để xác nhận là bug thật.
+- Blocked domain list: `BlockedEmailDomainChecker.php` (~65 domain, exact-match, không wildcard) — gồm cả domain thật như duck.com, pm.me (người dùng alias privacy hợp pháp bị từ chối).
+
+## OBS-09: [từ review code] FB login trên staging hỏng khả năng cao do thiếu env, không phải code gate
+
+- Nút FB render vô điều kiện; `FACEBOOK_APP_ID`/`FACEBOOK_APP_SECRET` mặc định `'none'` khi thiếu env → nút hiện nhưng mọi token bị Graph từ chối (appsecret_proof HMAC với chuỗi 'none') + config đọc `graph_version` mà file config chỉ định nghĩa `default_graph_version` (prefix rỗng). → Kiểm tra env staging trước khi báo bug "FB không dùng được".
+
+## OBS-10: [từ review code] Không có rate limit ở các điểm nhạy cảm
+
+- Gửi OTP: limit IP (20/4h) + reCAPTCHA **đã bị comment out toàn bộ** trong `CustomersController::sendSignInOtp`
+- Password login: **không có** rate limit/lockout (chỉ `checkEmail` có 10/IP)
+- Guest order lookup: không rate limit (space đoán = order ID × email)
+- OTP attempt limit: 10 lần (DB-backed cho account cũ — reset khi gửi code mới; session-scoped cho email mới — xoá cookie bỏ qua)
+
+## OBS-11: [từ review code] Logout không xoá `guest_view_orders`
+
+- `CustomersController::logout` xoá SSO token + `Auth.Customer` + cart session nhưng giữ nguyên `guest_view_orders` → đơn guest đã xem vẫn truy cập được sau logout trong cùng session. Cần verify trên staging (lưu ý: quan sát thực tế 2026-12-11 khi logout rồi ở lại trang sign-in không thấy quyền còn, nhưng chưa test truy cập `/reservations/view/:id` sau logout).
+
+## OBS-12: [từ review code] "Back" KHÔNG invalidates OTP — TC8 mâu thuẫn với code
+
+- `clearSignInOtpState` chỉ xoá UI state (`sign_in_otp_state`); OTP trong DB/session vẫn còn giá trị đến khi hết hạn 10 phút hoặc sai 10 lần. Bấm Back rồi nhập lại CÙNG code vẫn vào được.
+- **TC8 (bảng gốc: "Back → OTP cũ invalid") mâu thuẫn với code** → cần dev xác nhận intended behavior: sửa TC hay sửa code. Trên staging không test được vì OTP hardcode (nhưng nếu cho phép OTP mail thật thì test được chính xác mâu thuẫn này).
 
 ---
 
