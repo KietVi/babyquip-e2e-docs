@@ -19,6 +19,7 @@ Tài liệu E2E testing luồng checkout trên `https://staging.babyquip.com/` �
 
 | File | Nội dung |
 |---|---|
+| [RULES.md](RULES.md) | ⚠️ Quy tắc vận hành do user bổ sung — agent đọc trước mỗi lần chạy |
 | [flows/](flows/) | ⭐ Danh mục luồng test — chạy độc lập từng luồng (`login.md`, `checkout.md`, template cho luồng mới) |
 | [screens/](screens/) | Chi tiết thao tác từng màn hình (8 file) — khối lắp ghép dùng chung cho các luồng |
 | [knowledge/agent-cheatsheet.md](knowledge/agent-cheatsheet.md) | ⭐ Cheatsheet bẫy kỹ thuật (OTP, autocomplete, iframe Stripe, click bị nuốt...) |

@@ -2,6 +2,8 @@
 
 Mỗi file = 1 luồng chạy được độc lập. Luồng mới = copy `_template.md`.
 
+> ⚠️ **AGENT ĐỌC [RULES.md](../RULES.md) TRƯỚC MỖI LẦN CHẠY** — đặc biệt R1: case chờ mã từ bên thứ 3 (Gmail/FB...) phải ⏸ WAITING-INPUT và yêu cầu user lấy mã, không được skip.
+
 | Flow | File | Trạng thái | Lần chạy cuối | Prerequisite |
 |---|---|---|---|---|
 | Login (OTP) | [login.md](login.md) | ✅ PASS | 2026-12-09 | Tài khoản test |
