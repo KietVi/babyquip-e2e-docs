@@ -14,7 +14,16 @@ Khi một TC không chạy tiếp được vì cần mã/thao tác từ bên th�
 
 **Ví dụ đang áp dụng:** TC1 (create account — chờ OTP Gmail cho email mới), TC12–13 (verify/resend), TC14–15 (reset password), TC17 (guest lookup code) → khi tới điểm đó, agent hỏi user: *"Cần mã OTP đã gửi về testuser20kiet@gmail.com — bạn lấy giúp mình và dán vào đây"*
 
-## R2 — (trống, chờ user bổ sung)
+## R2 — Mỗi case trong test report phải có screenshot (user, 2026-12-11)
+
+Mỗi TC khi báo kết quả (report trong chat hoặc docs) phải đính kèm **ít nhất 1 screenshot** của trạng thái/thời điểm xác minh để báo cáo trực quan:
+
+1. Chụp ngay tại bước verify của từng case (không dùng chung 1 ảnh cho nhiều case trừ khi chúng xác minh cùng một trạng thái — khi đó ghi rõ ảnh dùng chung)
+2. Đặt tên file theo case: `evidence/<flow>_tc<so>_<mo-ta>.png` (vd `auth_tc6_wrong_otp.png`)
+3. Báo cáo dạng bảng thì thêm cột "Screenshot" hoặc liệt kê ảnh ngay dưới từng dòng kết quả
+4. Ảnh đẩy lên repo `evidence/` + nhúng trực tiếp trong report chat (MEDIA:) để xem được ngay
+
+## R3 — (trống, chờ user bổ sung)
 
 ---
 *User bổ sung rule mới: thêm mục R-xx tiếp theo, ghi nguồn + ngày. Agent cập nhật trạng thái các flow file theo rule sau mỗi lần sửa file này.*
