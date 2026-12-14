@@ -23,7 +23,15 @@ Mỗi TC khi báo kết quả (report trong chat hoặc docs) phải đính kèm
 3. Báo cáo dạng bảng thì thêm cột "Screenshot" hoặc liệt kê ảnh ngay dưới từng dòng kết quả
 4. Ảnh đẩy lên repo `evidence/` + nhúng trực tiếp trong report chat (MEDIA:) để xem được ngay
 
-## R3 — (trống, chờ user bổ sung)
+## R3 — Source code KHÔNG đưa lên GitHub (user, 2026-12-11)
+
+Source code của dự án BabyQuip là tài liệu bảo mật — **tuyệt đối không commit/push lên repo GitHub** (`babyquip-e2e-docs` hay repo nào khác), kể cả repo private:
+
+1. Source chỉ nằm trên máy (agent đọc trực tiếp từ đường dẫn user cung cấp)
+2. Chỉ **ghi nhớ nội bộ**: vị trí source + hiểu biết về flow/requirement rút ra từ code → ghi vào skill nội bộ hoặc các file docs (screens/flows/bugs) dưới dạng **hiểu biết nghiệp vụ**, KHÔNG kèm đoạn code nguyên văn/mật khẩu/key trong docs bị push
+3. Bug report từ việc review code chỉ mô tả hành vi + vị trí hàm (tên file/hàm), không trích code
+
+## R4 — (trống, chờ user bổ sung)
 
 ---
 *User bổ sung rule mới: thêm mục R-xx tiếp theo, ghi nguồn + ngày. Agent cập nhật trạng thái các flow file theo rule sau mỗi lần sửa file này.*
