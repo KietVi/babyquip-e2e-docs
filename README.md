@@ -1,5 +1,7 @@
 # BabyQuip Staging — E2E Checkout Test Docs
 
+> **Disclaimer:** Đây là repo tài liệu QA (test cases, quy trình test e2e, bug notes) cho môi trường **staging** của BabyQuip. Các credentials xuất hiện trong docs **chỉ là tài khoản test trên staging** (không phải production), dùng cho mục đích kiểm thử nội bộ. Nếu bạn là chủ dự án: đổi credentials này định kỳ và không dùng chúng trên production.
+
 Tài liệu E2E testing luồng checkout trên `https://staging.babyquip.com/` — ghi lại selector, cách thao tác và bẫy kỹ thuật tại từng màn hình, do AI agent (Hermes) chạy và ghi nhận.
 
 ## Kết quả lần chạy gần nhất (2026-12-09)
