@@ -13,9 +13,9 @@
 | TC3 valid password | ⚠️ FAIL in this regression | `full_tc02_password_ok.png` | `Password1234@K` returned `Error signing in. Please try again.`; previous run had passed, so environment/account state needs reconciliation |
 | TC4 wrong password | ✅ PASS | `full_tc04_wrong_password.png` | Error state captured |
 | TC5 request OTP | ✅ PARTIAL | `full_edge_otp_state.png` | OTP screen/code-sent state reached |
-| TC6 correct OTP | ⏸ WAITING-INPUT | `full_edge_otp_state.png` | Need real code from `testuser20kiet@gmail.com`; `000000` did not complete this run |
+| TC6 correct OTP | ✅ PASS | `full_tc06_correct_otp_pass.png` | `023989` → `/dashboard` |
 | TC7 wrong OTP | ✅ PASS (previous run) | `auth_tc6_wrong_otp.png` | `Incorrect code. Please try again.` |
-| TC8 Back invalidates old OTP | ⏸ WAITING-INPUT | `full_edge_otp_state.png` | Needs real emailed OTP to compare old/new code; source/runtime behavior not yet confirmed |
+| TC8 Back invalidates old OTP | 🟡 INCONCLUSIVE | `full_tc08_old_otp_result.png`, `full_tc08_new_otp_result.png` | Old code `246465` rejected and new code `775897` accepted, but old code was not captured immediately before/after Back; do not attribute rejection to Back |
 | TC9 Google login | ⏸ WAITING-INPUT | `full_tc09_10_social_buttons.png` | Requires Google/OAuth user input; automation browser was rejected by Google previously |
 | TC10 Facebook login | 🟡 Button only | `full_tc09_10_social_buttons.png` | Facebook button is visible; full OAuth not run |
 | Edge: OTP 10 wrong attempts | ⏸ NOT VERIFIED | `full_edge_otp_10_attempts.png` | Current run remained on ordinary incorrect-code state; do not claim lockout until a distinct max-attempt message is observed |
@@ -24,7 +24,11 @@
 | TC11–13 signup/verify/resend | ⏸ WAITING-INPUT | — | Requires email link/code |
 | TC14–15 reset/change password | ⏸ WAITING-INPUT | — | Requires reset email link |
 | TC16 logout | ✅ PASS (previous run) | `auth_tc15_logged_out.png` | Logout redirect/message verified |
-| TC17 guest order lookup | ⏸ WAITING-INPUT | `auth_tc16_guest_order.png` | Current staging flow requested a code; need that code to continue |
+| TC17 guest order lookup | ✅ PASS | `full_tc17_guest_lookup_result.png` | Email + `E5256B10` → `/reservations/view/679896`, confirmation `#E5256B10` displayed; no email code required in this run |
+
+## Runtime discrepancy
+
+- An earlier run on 2026-12-11 displayed `New code sent` after guest lookup; this run (2026-12-14) directly reached `/reservations/view/679896` with email + order ID and no code step. Treat the earlier observation as stale/variant behavior until reproduced.
 
 ## Required user input
 
