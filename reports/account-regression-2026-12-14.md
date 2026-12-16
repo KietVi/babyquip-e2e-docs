@@ -13,12 +13,12 @@
 | TC3 valid password | ⚠️ FAIL in this regression | `full_tc02_password_ok.png` | `Password1234@K` returned `Error signing in. Please try again.`; previous run had passed, so environment/account state needs reconciliation |
 | TC4 wrong password | ✅ PASS | `full_tc04_wrong_password.png` | Error state captured |
 | TC5 request OTP | ✅ PARTIAL | `full_edge_otp_state.png` | OTP screen/code-sent state reached |
-| TC6 correct OTP | ✅ PASS | `full_tc06_correct_otp_pass.png` | `023989` → `/dashboard` |
+| TC6 correct OTP | ✅ PASS | `full_tc06_correct_otp_pass.png`, `run2_tc06_correct_otp.png`, `run3_otp_266945_result.png` | Fresh codes from `kiettest1401@gmail.com` reached `/dashboard` |
 | TC7 wrong OTP | ✅ PASS (previous run) | `auth_tc6_wrong_otp.png` | `Incorrect code. Please try again.` |
 | TC8 Back invalidates old OTP | 🟡 INCONCLUSIVE | `full_tc08_old_otp_result.png`, `full_tc08_new_otp_result.png` | Old code `246465` rejected and new code `775897` accepted, but old code was not captured immediately before/after Back; do not attribute rejection to Back |
 | TC9 Google login | ⏸ WAITING-INPUT | `full_tc09_10_social_buttons.png` | Requires Google/OAuth user input; automation browser was rejected by Google previously |
 | TC10 Facebook login | 🟡 Button only | `full_tc09_10_social_buttons.png` | Facebook button is visible; full OAuth not run |
-| Edge: OTP 10 wrong attempts | ⏸ NOT VERIFIED | `full_edge_otp_10_attempts.png` | Current run remained on ordinary incorrect-code state; do not claim lockout until a distinct max-attempt message is observed |
+| Edge: OTP 10 wrong attempts | 🟡 INCONCLUSIVE | `run3_edge_otp_10_wrong.png` | After 10 attempts the browser ended on the homepage; no distinct max-attempt message was captured, so lockout behavior is not confirmed |
 | Edge: OTP 10-minute expiry | ⏸ WAITING-INPUT | — | Needs a real emailed OTP and expiry-duration run |
 | TC1 Create account | ⏸ WAITING-INPUT | `auth_tc1_after_otp.png` | New-account confirmation code required |
 | TC11 signup via referral + password | ⏸ WAITING-INPUT | `not yet captured` | Requires verification email; no run result yet |
