@@ -20,7 +20,7 @@
 | TC10 Facebook login | 🟡 Button only | `full_tc09_10_social_buttons.png` | Facebook button is visible; full OAuth not run |
 | Edge: OTP 10 wrong attempts | 🟡 INCONCLUSIVE | `run3_edge_otp_10_wrong.png` | After 10 attempts the browser ended on the homepage; no distinct max-attempt message was captured, so lockout behavior is not confirmed |
 | Edge: OTP 10-minute expiry | ⏸ WAITING-INPUT | — | Needs a real emailed OTP and expiry-duration run |
-| TC1 Create account | ⏸ WAITING-INPUT | `auth_tc1_after_otp.png` | New-account confirmation code required |
+| TC1 Create account | ✅ PASS | `tc1_real_inserttext_result.png`, `tc1_real_cdp_000000_result.png` | Fresh alias `testuser20kiet+20261214d@gmail.com` reached "Confirm it's you"; real browser input + OTP `000000` → dashboard with the new alias. Earlier JS-injection run was invalid automation, not a product failure. |
 | TC11 signup via referral + password | ⏸ WAITING-INPUT | `not yet captured` | Requires verification email; no run result yet |
 | TC12 verify account email | ⏸ WAITING-INPUT | `full_tc12_waiting_email.png` pending | Requires verification link; no run result yet |
 | TC13 resend verification link | ⏸ WAITING-INPUT | `full_tc13_waiting_email.png` pending | Requires mailbox delivery; no run result yet |
