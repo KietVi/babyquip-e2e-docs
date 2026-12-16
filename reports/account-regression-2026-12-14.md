@@ -32,4 +32,6 @@
 
 ## Required user input
 
-Please retrieve the latest OTP sent to `testuser20kiet@gmail.com` and paste it here. I will continue from the OTP screen and then run TC1/8/17 plus any email-gated signup/reset cases without restarting or skipping them.
+Mailbox correction: the existing-account OTP cases in this report target `kiettest1401@gmail.com`, not `testuser20kiet@gmail.com`. The latter is reserved for new-account signup/verification/reset cases. Any result where the requested mailbox and supplied OTP mailbox do not match is invalid and must be rerun.
+
+The run was paused because the browser session was lost while waiting for input. It must resume only after a fresh OTP request in a fixed named session; old codes must not be reused.

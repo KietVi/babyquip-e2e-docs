@@ -31,7 +31,29 @@ Source code của dự án BabyQuip là tài liệu bảo mật — **tuyệt đ
 2. Chỉ **ghi nhớ nội bộ**: vị trí source + hiểu biết về flow/requirement rút ra từ code → ghi vào skill nội bộ hoặc các file docs (screens/flows/bugs) dưới dạng **hiểu biết nghiệp vụ**, KHÔNG kèm đoạn code nguyên văn/mật khẩu/key trong docs bị push
 3. Bug report từ việc review code chỉ mô tả hành vi + vị trí hàm (tên file/hàm), không trích code
 
-## R4 — (trống, chờ user bổ sung)
+## R4 — OTP phải đối chiếu đúng email và giữ nguyên browser session (agent, 2026-12-14)
+
+Khi chạy case có OTP/email code:
+
+1. Trước khi request code, agent phải ghi rõ **case + email đích** trong report/log. Không được dùng mailbox của account khác.
+2. Sau khi request, agent phải xác minh trên UI/API email đích là email nào; nếu UI nói email A thì chỉ chấp nhận code lấy từ email A.
+3. Không được suy ra "OTP đúng" chỉ vì login thành công nếu code được lấy từ mailbox khác với email đang test. Nếu xảy ra mismatch, case phải đánh dấu **INVALID RUN / cần chạy lại**, không PASS.
+4. Dùng một browser session cố định có tên theo run/case; không gọi `new_tab()` hoặc tạo session mới trong lúc đang chờ user lấy mã. Nếu session chết, phải báo rõ và chạy lại từ bước request OTP, không dùng code cũ.
+5. Mỗi OTP request phải có evidence ghi email đích, timestamp/run session và kết quả. OTP cũ sau resend không được dùng cho request mới.
+
+## R5 — Không kết thúc full regression khi còn case chưa có kết quả
+
+Khi user yêu cầu "chạy hết":
+
+1. Lập checklist tất cả official TCs + edge candidates trong report trước khi chạy.
+2. Chạy tuần tự đến khi mỗi case có đúng một trạng thái: **PASS, FAIL, INCONCLUSIVE, WAITING-INPUT** hoặc **BLOCKED-BY-ENV**.
+3. `WAITING-INPUT` là trạng thái tạm dừng, không phải kết thúc run. Sau khi user cung cấp mã/thao tác, tiếp tục từ case đó.
+4. Chỉ báo full run hoàn tất khi checklist đã được đối chiếu và không còn case chưa có trạng thái.
+5. Không được ghi "đã chạy hết" nếu còn TC1/TC9/TC11–15 hoặc edge candidate chưa thực thi; phải báo rõ số còn lại và nguyên nhân.
+
+## R6 — Edge candidate phải được chạy hoặc ghi lý do cụ thể
+
+Khi user yêu cầu chạy cả edge cases, mỗi candidate trong `flows/_backlog.md` phải được đưa vào checklist riêng. Nếu chưa chạy được, ghi trạng thái + blocker cụ thể; không gộp chung thành một dòng "edge cases chưa chạy".
 
 ---
 *User bổ sung rule mới: thêm mục R-xx tiếp theo, ghi nguồn + ngày. Agent cập nhật trạng thái các flow file theo rule sau mỗi lần sửa file này.*
