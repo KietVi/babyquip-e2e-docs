@@ -21,14 +21,33 @@
 | Edge: OTP 10 wrong attempts | ⏸ NOT VERIFIED | `full_edge_otp_10_attempts.png` | Current run remained on ordinary incorrect-code state; do not claim lockout until a distinct max-attempt message is observed |
 | Edge: OTP 10-minute expiry | ⏸ WAITING-INPUT | — | Needs a real emailed OTP and expiry-duration run |
 | TC1 Create account | ⏸ WAITING-INPUT | `auth_tc1_after_otp.png` | New-account confirmation code required |
-| TC11–13 signup/verify/resend | ⏸ WAITING-INPUT | — | Requires email link/code |
-| TC14–15 reset/change password | ⏸ WAITING-INPUT | — | Requires reset email link |
+| TC11 signup via referral + password | ⏸ WAITING-INPUT | `not yet captured` | Requires verification email; no run result yet |
+| TC12 verify account email | ⏸ WAITING-INPUT | `full_tc12_waiting_email.png` pending | Requires verification link; no run result yet |
+| TC13 resend verification link | ⏸ WAITING-INPUT | `full_tc13_waiting_email.png` pending | Requires mailbox delivery; no run result yet |
+| TC14 request password reset | ⏸ WAITING-INPUT | `full_tc14_waiting_email.png` pending | Requires reset email; no run result yet |
+| TC15 change password | ⏸ WAITING-INPUT | `full_tc15_waiting_email.png` pending | Requires reset link; no run result yet |
 | TC16 logout | ✅ PASS (previous run) | `auth_tc15_logged_out.png` | Logout redirect/message verified |
 | TC17 guest order lookup | ✅ PASS | `full_tc17_guest_lookup_result.png` | Email + `E5256B10` → `/reservations/view/679896`, confirmation `#E5256B10` displayed; no email code required in this run |
 
 ## Runtime discrepancy
 
 - An earlier run on 2026-12-11 displayed `New code sent` after guest lookup; this run (2026-12-14) directly reached `/reservations/view/679896` with email + order ID and no code step. Treat the earlier observation as stale/variant behavior until reproduced.
+
+## Edge candidate checklist
+
+| Edge candidate | Status | Evidence/result |
+|---|---|---|
+| OTP wrong 10 times | ⏸ INCONCLUSIVE | `full_edge_otp_10_attempts.png`; no distinct lockout message observed |
+| OTP expires after 10 minutes | ⏸ WAITING-INPUT | Requires a fresh real emailed OTP and timed run |
+| Weak password rejected | ⏸ NOT RUN | Requires signup/reset path; no screenshot/result yet |
+| Signup invalid email format | ⏸ NOT RUN | Source candidate only; runtime signup not completed |
+| Reset unknown email | ⏸ NOT RUN | Requires reset flow; no screenshot/result yet |
+| Social-only account reset | ⏸ NOT RUN | Requires a social-only test account |
+| Unverified account password vs OTP login | ⏸ NOT RUN | Requires controlled unverified account |
+| OTP-send rate limit | ⏸ NOT RUN | Requires repeated-send run; no result yet |
+| Password-login throttling | ⏸ NOT RUN | Requires repeated failed-login run; no result yet |
+| Guest access after logout | ⏸ NOT RUN | Requires guest lookup then logout and re-open reservation |
+| Remember-me/session expiry | ⏸ NOT RUN | Requires controlled session-duration run |
 
 ## Required user input
 
