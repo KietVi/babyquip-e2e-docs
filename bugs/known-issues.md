@@ -56,30 +56,26 @@ Môi trường: `https://staging.babyquip.com/` — luồng "thanh toán thành 
 - **Mức độ:** Cần xác minh — **code KHÔNG gửi email code** (access = email + order ID khớp), nhưng quan sát staging 2026-12-11 thấy "New code sent" sau khi Find reservation → có thể staging chạy phiên bản khác source này, hoặc text là của luồng khác. Cần đối chiếu phiên bản staging.
 - **Màn hình:** `/customers/sign-in?logout=1` → tab "Look up a reservation"
 
-## OBS-08: [từ review code 2026-12-12] Signup không validate format email
+## OBS-08: [CẦN XÁC MINH] Signup validator không có email-format rule
 
-- `UserValidator::validatorCustomerUser` (src/Model/Validation/UserValidator.php) chỉ check length 6–255 + blocked domain + uniqueness — **không có rule format email** → email kiểu `abc@x` (đủ dài) có thể pass signup validator. `sendSignInOtp` có check `FILTER_VALIDATE_EMAIL` riêng nhưng signup path thì không. Cần chạy thử trên staging để xác nhận là bug thật.
+- `UserValidator::validatorCustomerUser` (src/Model/Validation/UserValidator.php) có length + blocked domain + uniqueness nhưng không có format rule; `sendSignInOtp` có `FILTER_VALIDATE_EMAIL` riêng. Đây là quan sát source, **chưa chứng minh** email hỏng được tạo account trên staging.
 - Blocked domain list: `BlockedEmailDomainChecker.php` (~65 domain, exact-match, không wildcard) — gồm cả domain thật như duck.com, pm.me (người dùng alias privacy hợp pháp bị từ chối).
 
-## OBS-09: [từ review code] FB login trên staging hỏng khả năng cao do thiếu env, không phải code gate
+## OBS-09: [CẦN XÁC MINH] FB login staging có thể phụ thuộc env
 
-- Nút FB render vô điều kiện; `FACEBOOK_APP_ID`/`FACEBOOK_APP_SECRET` mặc định `'none'` khi thiếu env → nút hiện nhưng mọi token bị Graph từ chối (appsecret_proof HMAC với chuỗi 'none') + config đọc `graph_version` mà file config chỉ định nghĩa `default_graph_version` (prefix rỗng). → Kiểm tra env staging trước khi báo bug "FB không dùng được".
+- Source render nút FB và đọc env config; nếu env thiếu thì flow có thể fail. Runtime mới chỉ verify nút hiển thị, chưa xác định nguyên nhân flow không chạy.
 
-## OBS-10: [từ review code] Không có rate limit ở các điểm nhạy cảm
+## OBS-10: [CẦN XÁC MINH] Rate-limit behavior theo source
 
-- Gửi OTP: limit IP (20/4h) + reCAPTCHA **đã bị comment out toàn bộ** trong `CustomersController::sendSignInOtp`
-- Password login: **không có** rate limit/lockout (chỉ `checkEmail` có 10/IP)
-- Guest order lookup: không rate limit (space đoán = order ID × email)
-- OTP attempt limit: 10 lần (DB-backed cho account cũ — reset khi gửi code mới; session-scoped cho email mới — xoá cookie bỏ qua)
+- Source có các đoạn rate-limit/captcha bị comment trong `sendSignInOtp`, có counter OTP 10 attempts; password/guest rate-limit behavior cần runtime hoặc security review để kết luận.
 
-## OBS-11: [từ review code] Logout không xoá `guest_view_orders`
+## OBS-11: [CẦN XÁC MINH] Logout và `guest_view_orders`
 
-- `CustomersController::logout` xoá SSO token + `Auth.Customer` + cart session nhưng giữ nguyên `guest_view_orders` → đơn guest đã xem vẫn truy cập được sau logout trong cùng session. Cần verify trên staging (lưu ý: quan sát thực tế 2026-12-11 khi logout rồi ở lại trang sign-in không thấy quyền còn, nhưng chưa test truy cập `/reservations/view/:id` sau logout).
+- Source `CommonComponent::customerLogout` không xoá key này; tuy nhiên access thực tế sau logout chưa được test. Chưa kết luận đây là bug.
 
-## OBS-12: [từ review code] "Back" KHÔNG invalidates OTP — TC8 mâu thuẫn với code
+## OBS-12: [CẦN XÁC MINH] "Back" và OTP invalidation
 
-- `clearSignInOtpState` chỉ xoá UI state (`sign_in_otp_state`); OTP trong DB/session vẫn còn giá trị đến khi hết hạn 10 phút hoặc sai 10 lần. Bấm Back rồi nhập lại CÙNG code vẫn vào được.
-- **TC8 (bảng gốc: "Back → OTP cũ invalid") mâu thuẫn với code** → cần dev xác nhận intended behavior: sửa TC hay sửa code. Trên staging không test được vì OTP hardcode (nhưng nếu cho phép OTP mail thật thì test được chính xác mâu thuẫn này).
+- Source `clearSignInOtpState` chỉ xoá `sign_in_otp_state`; source không cho thấy action này xoá OTP DB/session. Đây là khác biệt với expected TC, nhưng runtime chưa xác nhận việc nhập lại cùng code.
 
 ---
 

@@ -1,6 +1,6 @@
 # Flow — Auth Signup & Email Verification
 
-> Nguồn: TC set "Customer Authentication" (2026-12-11), TC số 10–12.
+> Nguồn: TC set "Customer Authentication" (2026-12-11, bảng 17 TC), TC1 và TC11–13.
 > Đường chính nghiệp vụ: email hợp lệ **chưa có trong hệ thống → tạo tài khoản mới** + gửi email verification.
 
 **Trạng thái:** 🚧 DRAFT (chưa chạy)
@@ -20,9 +20,10 @@
 
 ### Phát hiện từ chạy thử TC1 (2026-12-11) — QUAN TRỌNG
 - Nhập email mới (`testuser20kiet+tc1@gmail.com`) ở màn "Log in or sign up" → **không tạo account ngay**; sang bước "Confirm it's you" + gửi code về email mới + 6 ô OTP
-- **OTP hardcode `000000` chỉ áp dụng cho LOGIN account cũ** — với account mới bị từ chối: `"Error verifying code. Please try again."` → **TC1 KHÔNG hoàn tất được trên staging nếu không đọc được email thật** (chờ App Password)
+- **Source cho phép dev bypass `000000` khi debug/dev/test; runtime staging test với email mới lại từ chối `000000`** → đây là khác biệt source/deployed behavior cần xác minh, không kết luận chung rằng bypass chỉ dành cho account cũ.
+- Runtime TC1 vẫn **chưa hoàn tất** vì cần mã email thật (theo R1: yêu cầu user lấy mã, không skip).
 - Option **"Use a password instead"** với email mới = chỉ POST `/customers/login` (thử đăng nhập account chưa tồn tại) → "Incorrect password" — **KHÔNG tạo account**
-- Kết luận: tạo account trên staging nhất định phải có code từ email → cả TC1, TC12, TC13 phụ thuộc mailbox
+- Runtime hiện quan sát thấy tạo account cần code từ email; source có nhánh dev bypass nên cần xác minh environment trước khi kết luận tuyệt đối. TC1, TC12, TC13 vẫn phụ thuộc mailbox trong lần chạy hiện tại.
 
 ### Các ghi chú còn lại
 - Luồng "qua refer friend link" (TC11): vào staging qua link `/r/<code>` (referral code test: `d214bef9`) rồi đăng ký — form signup đã thấy trong DOM: `input#email`, `input#password` ("Create Password"), `input#confirm_password`, checkbox `#cbx`
