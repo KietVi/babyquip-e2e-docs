@@ -20,10 +20,10 @@
 
 ### Phát hiện từ chạy thử TC1 (2026-12-11) — QUAN TRỌNG
 - Nhập email mới (`testuser20kiet+tc1@gmail.com`) ở màn "Log in or sign up" → **không tạo account ngay**; sang bước "Confirm it's you" + gửi code về email mới + 6 ô OTP
-- **Source cho phép dev bypass `000000` khi debug/dev/test; runtime staging test với email mới lại từ chối `000000`** → đây là khác biệt source/deployed behavior cần xác minh, không kết luận chung rằng bypass chỉ dành cho account cũ.
-- Runtime TC1 vẫn **chưa hoàn tất** vì cần mã email thật (theo R1: yêu cầu user lấy mã, không skip).
+- **User xác nhận (2026-12-14): staging OTP `000000` dùng được cho mọi email, gồm cả email mới.** Để tạo account mới mà không trùng account cũ, dùng Gmail alias `testuser20kiet+<n>@gmail.com`; mail vẫn về mailbox gốc `testuser20kiet@gmail.com`.
+- Runtime TC1 trước đó chưa hoàn tất do agent dùng nhầm assumption rằng account mới cần OTP email thật. Cần chạy lại bằng alias chưa từng tạo account và OTP `000000`.
 - Option **"Use a password instead"** với email mới = chỉ POST `/customers/login` (thử đăng nhập account chưa tồn tại) → "Incorrect password" — **KHÔNG tạo account**
-- Runtime hiện quan sát thấy tạo account cần code từ email; source có nhánh dev bypass nên cần xác minh environment trước khi kết luận tuyệt đối. TC1, TC12, TC13 vẫn phụ thuộc mailbox trong lần chạy hiện tại.
+- TC1 không bắt buộc mailbox nếu staging bypass `000000` đang hoạt động; TC11–13 (signup password, verification link, resend) vẫn cần mailbox/link theo đúng flow.
 
 ### Các ghi chú còn lại
 - Luồng "qua refer friend link" (TC11): vào staging qua link `/r/<code>` (referral code test: `d214bef9`) rồi đăng ký — form signup đã thấy trong DOM: `input#email`, `input#password` ("Create Password"), `input#confirm_password`, checkbox `#cbx`

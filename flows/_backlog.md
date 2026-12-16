@@ -35,5 +35,5 @@
 
 1. Source constants indicate OTP max wrong attempts = 10 and sign-in OTP expiry = 10 minutes; runtime behavior chưa test.
 2. Signup/reset validator source yêu cầu password tối thiểu 12 ký tự + hoa/thường/số/ký tự đặc biệt; runtime chưa test.
-3. `validatorCustomerUser` source không có email-format rule, nhưng flow OTP endpoint có `FILTER_VALIDATE_EMAIL`; cần xác định path nào dùng validator và runtime signup behavior.
+3. `validatorCustomerUser` source không có email-format rule, nhưng flow OTP endpoint có `FILTER_VALIDATE_EMAIL`; cần xác định path nào dùng validator và runtime signup behavior. **User xác nhận staging dùng OTP bypass `000000` cho cả email mới; dùng Gmail `+n` alias để bảo đảm email chưa tồn tại.**
 4. Reset email không tồn tại, social-only account, unverified account, password login throttling, OTP send throttling, guest access after logout, remember-me: source review chỉ ra điểm cần kiểm chứng; **chưa gọi là bug/requirement**.

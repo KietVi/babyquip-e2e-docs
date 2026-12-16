@@ -51,6 +51,6 @@
 
 ## Required user input
 
-Mailbox correction: the existing-account OTP cases in this report target `kiettest1401@gmail.com`, not `testuser20kiet@gmail.com`. The latter is reserved for new-account signup/verification/reset cases. Any result where the requested mailbox and supplied OTP mailbox do not match is invalid and must be rerun.
+Mailbox correction: existing-account OTP cases target `kiettest1401@gmail.com`. For a new-account TC1 run, use a never-before-created Gmail alias such as `testuser20kiet+<n>@gmail.com`; staging OTP `000000` is user-confirmed to work for both existing and new emails, and alias mail is delivered to the base mailbox.
 
 The run was paused because the browser session was lost while waiting for input. It must resume only after a fresh OTP request in a fixed named session; old codes must not be reused.
